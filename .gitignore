@@ -1,0 +1,13 @@
+# EAGLE automatic backups and temporary files
+*.s#*
+*.b#*
+*.l#*
+*.sch.bak
+*.brd.bak
+*.lck
+*~
+
+# DOS driver build artifacts
+*.obj
+*.lst
+*.map
