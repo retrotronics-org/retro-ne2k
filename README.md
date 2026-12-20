@@ -11,9 +11,9 @@ modern, compact Ethernet controller hardware and a compatible packet driver.
 
 | Target platform | Status |
 | --- | --- |
-| [Tandy 1000 Plus](hardware/tandy-plus/) | Existing P2 board design, imported from SVN |
-| PC-compatible ISA | Planned |
+| [Tandy 1000 Plus](hardware/tandy-plus/) | Existing P2 board design |
 | IBM PCjr | Planned |
+| Other 8-bit systems | Ideating |
 
 The Tandy Plus card is the only existing hardware design at present. The
 other target platforms are planned, not available designs.
