@@ -159,5 +159,5 @@ on Microchip/Atmel parts.
 - Export and inspect fabrication files and a validated BOM before ordering.
 
 No production Gerber set or verified BOM is present. The PLD source,
-EEPROM tools and packet driver have been added since the SVN import (see
+EEPROM tools and packet driver are included (see
 the TODO list for their test status).
