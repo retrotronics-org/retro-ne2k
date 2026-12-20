@@ -1,0 +1,28 @@
+Name     decoder;
+PartNo   U3;
+Date     8/8/2017;
+Revision 02;
+Designer AlanH;
+Company  retrotronics.org;
+Assembly RevP1;
+Location None;
+Device   g16v8a;
+
+Pin  1 = SEL0;
+Pin  2 = SEL1;
+Pin  3 = SEL2;
+
+Pin  4 = SA6;
+Pin  5 = SA7;
+Pin  6 = SA8;
+Pin  7 = SA9;
+
+Pin  9 = RESETI;
+Pin 12 = RESETO;
+
+Pin 13 = !CS;
+
+/* SW ON (SELn=0) => address bit = 1.  SA9 is always 1 (200h-3C0h, 40h steps). */
+CS = SA9 & (SEL0 $ SA8) & (SEL1 $ SA7) & (SEL2 $ SA6);
+
+RESETO = !RESETI;

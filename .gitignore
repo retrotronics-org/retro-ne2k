@@ -11,3 +11,5 @@
 *.obj
 *.lst
 *.map
+*.o
+*.err

@@ -1,0 +1,52 @@
+{
+  "_comment": [
+    "AX88796B 93C46 EEPROM definition for the Tandy PLUS Ethernet card.",
+    "Build with:  python3 mkeeprom.py build example.json -o eeprom.bin",
+    "Every field is {\"value\": ..., \"doc\": ...}; a bare value also works.",
+    "Numbers may be JSON integers or strings such as \"0x5AA5\"."
+  ],
+  "byte_order": {
+    "value": "le",
+    "doc": "Byte order of each 16-bit word in the output file. 'le' (low byte first, file starts A5 5A) is what EEPROG reads and writes and matches the original card dump. Use 'be' if your external programmer shows word 0 as 5A A5."
+  },
+  "size": {
+    "value": 128,
+    "doc": "Image size in bytes. 128 for a 93C46 (64 x 16). Must be even and 12..128."
+  },
+  "fill": {
+    "value": "0xFFFF",
+    "doc": "Value written to every unused word (6..63). FFFFh is the erased state of a 93C46."
+  },
+  "signature": {
+    "value": "0x5AA5",
+    "doc": "Word 0. Must be 5AA5h or the AX88796B ignores the EEPROM and comes up with MAC 00:00:00:00:00:00 and default configuration."
+  },
+  "word_count": {
+    "value": 6,
+    "doc": "Word 1. Number of words the AX88796B loader reads, including words 0 and 1. The datasheet uses 6 (signature, count, config, 3 x MAC)."
+  },
+  "phy_mode": {
+    "value": "auto",
+    "doc": "Word 2 bits 10:8. One of: auto (all capabilities), auto-100, auto-10, 100-fdx, 100-hdx, 10-fdx, 10-hdx."
+  },
+  "irq_push_pull": {
+    "value": true,
+    "doc": "Word 2 bit 5 (IRQ_TYPE_EEP). true = IRQ pin push-pull, false = open-drain. The PLUS bus/8259 needs push-pull (there is no pull-up on the card). AXPKT also forces this via BTCR, but setting it here makes the card usable by drivers that do not know about BTCR."
+  },
+  "irq_active_high": {
+    "value": true,
+    "doc": "Word 2 bit 4 (IRQ_POL_EEP). true = IRQ active high, as an edge-triggered ISA 8259 requires. false = active low (chip default) which ISA hosts never see."
+  },
+  "ne2000_prom_w": {
+    "value": true,
+    "doc": "Word 2 bit 2 (NE2000_PROM). true = PROM bytes 1Ch-1Fh read 'W' (57h) = word-mode NE2000 signature; false = 'B' (42h) = byte-mode NE1000 signature. Several NE2000 drivers only accept 'W'."
+  },
+  "mac": {
+    "value": "02:00:4E:45:32:01",
+    "doc": "Words 3-5. Station address, xx:xx:xx:xx:xx:xx. Must not be multicast (bit 0 of first octet) or all-zero. Use a locally administered address (first octet bit 1 set, e.g. 02:...) unless you own an OUI. Can be overridden with --mac on the command line."
+  },
+  "user_words": {
+    "value": {},
+    "doc": "Optional raw words beyond the loader area, as {\"<word index 6..63>\": \"0x1234\"}. Ignored by the chip; handy for a board serial or revision tag, e.g. {\"62\": \"0x0003\", \"63\": \"0x0001\"}."
+  }
+}
