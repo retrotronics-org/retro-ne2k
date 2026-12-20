@@ -78,11 +78,6 @@ make WATCOM=/path/to/ow  # if Open Watcom is not in /opt/owc2
 
 ## Project status
 
-This repository preserves the current design files from
-[the legacy Retrotronics SVN project](https://retrotronics.org/svn/plus_ethernet/)
-(repository revision 168). It is not a verified manufacturing release or a
-claim of tested compatibility with any operating system or networking stack.
-
 See the [Tandy Plus board notes](hardware/tandy-plus/README.md) for the switch
 settings, design details and outstanding bring-up work.
 
